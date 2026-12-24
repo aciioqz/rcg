@@ -1,0 +1,15 @@
+{
+  "generation_mode": "full",
+  "target_tables": [
+    "table"
+  ],
+  "generator": {
+    "name": "clavaddpm",
+    "size_policy": "backend_default"
+  },
+  "evaluation": {
+    "columns": [
+      "table.value"
+    ]
+  }
+}

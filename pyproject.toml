@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relational-constraints-gen"
+version = "0.2.0"
+description = "Explicit, auditable relational constraint discovery, repair, and synthesis pipeline"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+optimization = ["z3-solver==4.15.4.0", "scipy>=1.11", "numpy>=1.24"]
+cpsat = ["ortools>=9.8"]
+llm = ["openai>=1.52,<4"]
+utility = ["autogluon.tabular[lightgbm,xgboost]==1.6.3"]
+
+[project.scripts]
+mtg = "mtg.run:main"
+
+[tool.setuptools.packages.find]
+include = ["mtg*", "utils*"]
+
+[tool.setuptools]
+py-modules = ["config"]
